@@ -1,0 +1,43 @@
+{
+  "name": "galantis/galantis",
+  "description": "Send email and WhatsApp messages with one API. The PHP package of Galantis Engine, with a mailer for Laravel and Symfony.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "galantis",
+    "email",
+    "mail",
+    "transactional email",
+    "laravel",
+    "symfony",
+    "mailer",
+    "whatsapp"
+  ],
+  "homepage": "https://www.galantis.com/engine",
+  "support": {
+    "docs": "https://www.galantis.com/engine/docs"
+  },
+  "require": {
+    "php": ">=8.2",
+    "ext-json": "*"
+  },
+  "suggest": {
+    "ext-curl": "The way to the network this package takes where it is there.",
+    "ext-openssl": "Needed for https where there is no ext-curl.",
+    "laravel/framework": "Sends the mail of a Laravel app through Galantis, by its settings alone.",
+    "symfony/mailer": "Sends the mail of a Symfony app through Galantis, by its settings alone."
+  },
+  "autoload": {
+    "psr-4": {
+      "Galantis\\": "src/",
+      "Galantis\\Api\\": "src/Generated/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Galantis\\Mailer\\GalantisServiceProvider"
+      ]
+    }
+  }
+}
