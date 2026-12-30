@@ -11,7 +11,9 @@
     "laravel",
     "symfony",
     "mailer",
-    "whatsapp"
+    "whatsapp",
+    "email-api",
+    "galantis-engine"
   ],
   "homepage": "https://www.galantis.com/engine",
   "support": {

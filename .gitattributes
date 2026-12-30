@@ -1,0 +1,3 @@
+# What a project does not need when it installs the package.
+/.github export-ignore
+/.gitattributes export-ignore
