@@ -6,7 +6,7 @@
 
 [Galantis Engine](https://www.galantis.com/engine) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
-Send email and WhatsApp messages from PHP, Laravel or Symfony with one API, follow what happened to each one, and get the replies in your code.
+Send email and WhatsApp messages from PHP, Laravel or Symfony with one API, follow what happened to each one, and read the WhatsApp answers in your code. Receiving email opens soon.
 
 This is the package of the Galantis Engine API for PHP. It has types for every call but the download of
 a file somebody sent you, which answers no JSON, and it needs nothing but PHP 8.2 or later.
