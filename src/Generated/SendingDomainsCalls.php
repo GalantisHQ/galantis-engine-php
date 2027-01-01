@@ -79,7 +79,13 @@ class SendingDomainsCalls
     /**
      * The sending domains with their records, and what e-mail goes out from while none is verified.
      *
-     * @param  array{}  $fields  none today
+     * - `limit`: How many domains to return at most.
+     * - `cursor`: The `meta.next_cursor` of the previous answer, unchanged.
+     *
+     * @param  array{
+     *   limit?: int,
+     *   cursor?: string,
+     * }  $fields
      * @param  array{timeout?: int|float}  $options
      */
     public function list(

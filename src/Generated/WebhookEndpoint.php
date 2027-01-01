@@ -17,6 +17,7 @@ final readonly class WebhookEndpoint
         'event_names' => ['list', 'string'],
         'fixed_header' => ['maybe', WebhookEndpointFixedHeader::class],
         'include_received_mail' => ['maybe', 'bool'],
+        'include_shown_prices' => ['maybe', 'bool'],
         'created_at' => 'string',
         'updated_at' => 'string',
     ];
@@ -33,6 +34,7 @@ final readonly class WebhookEndpoint
         public array $event_names,
         public ?WebhookEndpointFixedHeader $fixed_header,
         public ?bool $include_received_mail,
+        public ?bool $include_shown_prices,
         public string $created_at,
         public string $updated_at,
     ) {}

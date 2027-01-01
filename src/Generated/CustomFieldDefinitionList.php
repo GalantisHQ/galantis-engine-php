@@ -10,6 +10,7 @@ final readonly class CustomFieldDefinitionList
 {
     public const SHAPE = [
         'data' => ['list', CustomFieldDefinition::class],
+        'meta' => ['maybe', CustomFieldDefinitionListMeta::class],
     ];
 
     /**
@@ -17,5 +18,6 @@ final readonly class CustomFieldDefinitionList
      */
     public function __construct(
         public array $data,
+        public ?CustomFieldDefinitionListMeta $meta,
     ) {}
 }

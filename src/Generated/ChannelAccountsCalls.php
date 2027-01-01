@@ -14,6 +14,20 @@ class ChannelAccountsCalls
     public function __construct(protected readonly Client $client) {}
 
     /**
+     * The name people see on one of your WhatsApp numbers, and what WhatsApp decided about a new one.
+     *
+     * @param  array{}  $fields  none today
+     * @param  array{timeout?: int|float}  $options
+     */
+    public function getDisplayName(
+        #[\SensitiveParameter] string $channelAccount,
+        #[\SensitiveParameter] array $fields = [],
+        #[\SensitiveParameter] array $options = [],
+    ): NumberDisplayName {
+        return $this->client->call(Operation::of('showChannelAccountDisplayName'), [$channelAccount], $fields, $options);
+    }
+
+    /**
      * One channel account's health: its verdict, what it does to sending, when it was last checked and is next due,
      * how many checks are not known, and each check in the order to read them.
      *

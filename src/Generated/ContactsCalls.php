@@ -18,7 +18,7 @@ class ContactsCalls
      * Attach an identity through the resolver.
      *
      * - `value`: As entered; a phone as E.164 with a leading `+`.
-     * - `external_system`: Required for `external_id`; refused for the other types.
+     * - `external_system`: For `external_id` alone, and required there.
      * - `environment`: The environment the contact lives in.
      *
      * @param  array{
@@ -98,10 +98,10 @@ class ContactsCalls
      *
      * - `environment`: The environment the contact lives in.
      * - `country`: ISO 3166-1 alpha-2.
-     * - `timezone`: An IANA time zone name, like `Europe/Amsterdam`.
+     * - `timezone`: An IANA zone, like `Europe/Amsterdam`.
      * - `identities[].value`: As entered; a phone as E.164 with a leading `+`.
-     * - `identities[].external_system`: Required for `external_id`; refused for the other types.
-     * - `fields`: Custom field values keyed by definition key.
+     * - `identities[].external_system`: For `external_id` alone, and required there.
+     * - `fields`: Custom field values by key.
      *
      * @param  array{
      *   environment?: 'production'|'sandbox',
@@ -290,7 +290,13 @@ class ContactsCalls
     /**
      * The project's custom field definitions for contacts, active and inactive.
      *
-     * @param  array{}  $fields  none today
+     * - `limit`: How many definitions to return at most.
+     * - `cursor`: The `meta.next_cursor` of the previous answer, unchanged.
+     *
+     * @param  array{
+     *   limit?: int,
+     *   cursor?: string,
+     * }  $fields
      * @param  array{timeout?: int|float}  $options
      */
     public function listFields(
@@ -359,7 +365,7 @@ class ContactsCalls
      * Change the profile and field values.
      *
      * - `country`: ISO 3166-1 alpha-2.
-     * - `timezone`: An IANA time zone name, like `Europe/Amsterdam`.
+     * - `timezone`: An IANA zone, like `Europe/Amsterdam`.
      * - `fields`: Values to set, keyed by definition key.
      * - `environment`: The environment the contact lives in.
      *

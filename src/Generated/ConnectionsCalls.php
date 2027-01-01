@@ -14,10 +14,71 @@ class ConnectionsCalls
     public function __construct(protected readonly Client $client) {}
 
     /**
+     * Link a WhatsApp catalog that your business already has.
+     *
+     * - `catalog_id`: The id of the catalog, as Commerce Manager shows it.
+     * - `show`: Whether the people who write to this connection's number see the catalog, written on the number
+     *   after the read-back in the same press.
+     * - `channel_account_id`: The id of a WhatsApp number, from `listSendingNumbers`.
+     *
+     * @param  array{
+     *   catalog_id: string,
+     *   show?: bool,
+     *   channel_account_id?: string,
+     * }  $fields
+     * @param  array{idempotencyKey?: string, timeout?: int|float}  $options
+     */
+    public function attachCatalog(
+        #[\SensitiveParameter] array $fields,
+        #[\SensitiveParameter] array $options = [],
+    ): CatalogConnectionCard {
+        return $this->client->call(Operation::of('attachCatalogConnection'), [], $fields, $options);
+    }
+
+    /**
+     * Read the business account's catalog now rather than at the daily check, so a catalog somebody linked in
+     * WhatsApp Manager shows at once.
+     *
+     * - `channel_account_id`: The id of a WhatsApp number, from `listSendingNumbers`.
+     *
+     * @param  array{
+     *   channel_account_id?: string,
+     * }  $fields
+     * @param  array{idempotencyKey?: string, timeout?: int|float}  $options
+     */
+    public function checkCatalog(
+        #[\SensitiveParameter] array $fields = [],
+        #[\SensitiveParameter] array $options = [],
+    ): CatalogConnectionCard {
+        return $this->client->call(Operation::of('checkCatalogConnection'), [], $fields, $options);
+    }
+
+    /**
+     * Unlink the catalog of this project: the business account is asked to stop carrying it.
+     *
+     * - `channel_account_id`: The id of a WhatsApp number, from `listSendingNumbers`.
+     *
+     * @param  array{
+     *   channel_account_id?: string,
+     * }  $fields
+     * @param  array{idempotencyKey?: string, timeout?: int|float}  $options
+     */
+    public function detachCatalog(
+        #[\SensitiveParameter] array $fields = [],
+        #[\SensitiveParameter] array $options = [],
+    ): CatalogConnectionCard {
+        return $this->client->call(Operation::of('detachCatalogConnection'), [], $fields, $options);
+    }
+
+    /**
      * The catalog card: which catalog this project serves from, what the last reconciliation read about it, and
      * when.
      *
-     * @param  array{}  $fields  none today
+     * - `channel_account_id`: The id of a WhatsApp number, from `listSendingNumbers`.
+     *
+     * @param  array{
+     *   channel_account_id?: string,
+     * }  $fields
      * @param  array{timeout?: int|float}  $options
      */
     public function getCatalog(

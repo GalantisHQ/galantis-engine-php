@@ -16,6 +16,8 @@ abstract class Resources
 
     public readonly ApiKeysCalls $apiKeys;
 
+    public readonly CatalogsCalls $catalogs;
+
     public readonly ChannelAccountsCalls $channelAccounts;
 
     public readonly ConnectionsCalls $connections;
@@ -74,6 +76,7 @@ abstract class Resources
     {
         $this->analytics = new AnalyticsCalls($this);
         $this->apiKeys = new ApiKeysCalls($this);
+        $this->catalogs = new CatalogsCalls($this);
         $this->channelAccounts = new ChannelAccountsCalls($this);
         $this->connections = new ConnectionsCalls($this);
         $this->consentProofs = new ConsentProofsCalls($this);

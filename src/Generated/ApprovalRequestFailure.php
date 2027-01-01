@@ -10,11 +10,13 @@ final readonly class ApprovalRequestFailure
 {
     public const SHAPE = [
         'code' => 'string',
+        'message' => ['maybe', 'string'],
         'offer_expires_at_ms' => ['maybe', 'int'],
     ];
 
     public function __construct(
         public string $code,
+        public ?string $message,
         public ?int $offer_expires_at_ms,
     ) {}
 }

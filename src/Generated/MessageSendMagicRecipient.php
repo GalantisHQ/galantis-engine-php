@@ -15,7 +15,7 @@ final readonly class MessageSendMagicRecipient
     ];
 
     /**
-     * @param  'wa:delivered'|'wa:read'|'wa:failed'|'wa:template-rejected'|'wa:24h-window-closed'|'wa:opted-out'|'wa:quiet-hours'|'delivered@test.galantisemail.com'|'bounced@test.galantisemail.com'|'complained@test.galantisemail.com'|'suppressed@test.galantisemail.com'|'reply@test.galantisemail.com'|string  $recipient
+     * @param  'wa:delivered'|'wa:read'|'wa:failed'|'wa:template-rejected'|'wa:24h-window-closed'|'wa:opted-out'|'wa:quiet-hours'|'wa:tapped'|'wa:flow-completed'|'delivered@test.galantisemail.com'|'bounced@test.galantisemail.com'|'complained@test.galantisemail.com'|'suppressed@test.galantisemail.com'|'reply@test.galantisemail.com'|string  $recipient
      * @param  'sandbox'|string  $environment
      */
     public function __construct(

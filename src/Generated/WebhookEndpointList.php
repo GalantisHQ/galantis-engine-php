@@ -10,6 +10,7 @@ final readonly class WebhookEndpointList
 {
     public const SHAPE = [
         'data' => ['list', WebhookEndpoint::class],
+        'meta' => ['maybe', WebhookEndpointListMeta::class],
     ];
 
     /**
@@ -17,5 +18,6 @@ final readonly class WebhookEndpointList
      */
     public function __construct(
         public array $data,
+        public ?WebhookEndpointListMeta $meta,
     ) {}
 }

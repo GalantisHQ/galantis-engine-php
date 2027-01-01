@@ -10,6 +10,8 @@ final readonly class ApprovalRequestSubject
 {
     public const SHAPE = [
         'kind' => 'string',
+        'thing' => ['maybe', 'string'],
+        'id' => ['maybe', 'string'],
         'campaign_id' => ['null', 'string'],
         'automation_id' => ['null', 'string'],
         'flow_id' => ['maybe', 'string'],
@@ -22,10 +24,12 @@ final readonly class ApprovalRequestSubject
     ];
 
     /**
-     * @param  'campaign_version'|'automation_version'|'flow_version'|'cart_checkout_link_reply'|'organization'|'message'|string  $kind
+     * @param  'campaign_version'|'automation_version'|'flow_version'|'cart_checkout_link_reply'|'organization'|'message'|'listed'|string  $kind
      */
     public function __construct(
         public string $kind,
+        public ?string $thing,
+        public ?string $id,
         public ?string $campaign_id,
         public ?string $automation_id,
         public ?string $flow_id,

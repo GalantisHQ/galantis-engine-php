@@ -2,7 +2,7 @@
 
 # Galantis Engine for PHP
 
-[![PHP 8.2 or later](https://img.shields.io/badge/PHP-8.2%2B-143cff)](composer.json) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+[![Packagist version](https://img.shields.io/packagist/v/galantis/galantis?label=packagist&color=143cff)](https://packagist.org/packages/galantis/galantis) [![PHP 8.2 or later](https://img.shields.io/badge/PHP-8.2%2B-143cff)](composer.json) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
 
 [Galantis Engine](https://www.galantis.com/engine) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
@@ -12,7 +12,6 @@ This is the package of the Galantis Engine API for PHP. It has types for every c
 a file somebody sent you, which answers no JSON, and it needs nothing but PHP 8.2 or later.
 
 ```sh
-composer config repositories.galantis vcs https://github.com/GalantisHQ/galantis-engine-php
 composer require galantis/galantis
 ```
 

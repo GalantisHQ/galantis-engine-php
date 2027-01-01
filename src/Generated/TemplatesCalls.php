@@ -15,7 +15,7 @@ class TemplatesCalls
     public function __construct(protected readonly Client $client) {}
 
     /**
-     * Make a message template: a draft, or with `submit` true also submitted to WhatsApp for review.
+     * Make a message template: a draft, made at once.
      *
      * - `name`: What WhatsApp and a send know the template by: lower-case letters, digits and underscores, unique
      *   per language.
@@ -210,7 +210,7 @@ class TemplatesCalls
     public function create(
         #[\SensitiveParameter] array $fields,
         #[\SensitiveParameter] array $options = [],
-    ): TemplateDetail {
+    ): TemplateDetail|ApprovalRequest {
         return $this->client->call(Operation::of('createTemplate'), [], $fields, $options);
     }
 
@@ -251,15 +251,17 @@ class TemplatesCalls
     }
 
     /**
-     * This project's message templates, with the account's freshness beside them.
+     * This project's message templates.
      *
      * - `environment`: The environment the template lives in.
-     * - `status`: Only templates in this state.
-     * - `language`: Only templates in this language (`en`, `en_US`, `fil`).
-     * - `category`: Only templates in this category.
-     * - `details_unfinished`: Only the templates with unfinished details.
+     * - `status`: In this state.
+     * - `language`: In this language: `en`, `en_US`.
+     * - `category`: In this category.
+     * - `details_unfinished`: With unfinished details.
      * - `sort`: The order of the list, `name` if left out.
      * - `languages`: Whose languages the list keeps.
+     * - `limit`: How many templates to return at most.
+     * - `cursor`: The `meta.next_cursor` of the previous answer, unchanged.
      *
      * @param  array{
      *   environment?: 'production'|'sandbox',
@@ -269,6 +271,8 @@ class TemplatesCalls
      *   details_unfinished?: true,
      *   sort?: 'name'|'newest',
      *   languages?: 'all'|'workspace',
+     *   limit?: int,
+     *   cursor?: string,
      * }  $fields
      * @param  array{timeout?: int|float}  $options
      */
@@ -442,7 +446,7 @@ class TemplatesCalls
         #[\SensitiveParameter] string $id,
         #[\SensitiveParameter] array $fields,
         #[\SensitiveParameter] array $options = [],
-    ): TemplateQueuedEdit {
+    ): TemplateQueuedEdit|ApprovalRequest {
         return $this->client->call(Operation::of('saveTemplateQueuedChange'), [$id], $fields, $options);
     }
 

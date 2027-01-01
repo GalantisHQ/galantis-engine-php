@@ -14,6 +14,9 @@ final class Simulated
 {
     private const CONTENTS = ['text', 'media', 'template', 'content_item_version'];
 
+    /** What can stand below a `text`. Who stopped any of your messages gets none of them. */
+    private const BELOW_A_TEXT = ['buttons', 'list', 'link_button', 'flow'];
+
     private const ADMITTED = ['admitted' => true, 'gate' => null, 'reason' => null, 'fix' => null, 'docs_url' => null, 'plan_url' => null];
 
     private const WINDOW_CLOSED = [
@@ -182,27 +185,50 @@ final class Simulated
         if (count($given) !== 1) {
             throw Failure::requestInvalid('A message has exactly one of `text`, `media`, `template` and `content_item_version`.');
         }
+        $below = array_filter(self::BELOW_A_TEXT, static fn (string $name): bool => self::isGiven($fields[$name] ?? null));
+        if (count($below) > ($given[0] === 'text' ? 1 : 0)) {
+            throw Failure::requestInvalid('Beside a `text` a message has one of `buttons`, `list`, `link_button` and `flow`, and beside anything else none.');
+        }
 
         return [
             'channel' => 'whatsapp',
             'recipient' => $to,
             'outcome' => Operations::MAGIC_RECIPIENTS[$to],
-            'decision' => self::decide($to, $given[0]),
+            'decision' => self::decide($to, $given[0], $fields),
             'subjectFromText' => false,
             'longHtml' => null,
         ];
     }
 
     /** @return array<string, mixed> */
-    private static function decide(string $to, string $content): array
+    private static function decide(string $to, string $content, #[\SensitiveParameter] array $fields): array
     {
         $isTemplate = $content === 'template' || $content === 'content_item_version';
 
         return match (true) {
             $to === 'wa:24h-window-closed' && ! $isTemplate => self::WINDOW_CLOSED,
-            $to === 'wa:opted-out' && $isTemplate => self::OPTED_OUT,
+            $to === 'wa:opted-out' && ($isTemplate || self::isMoreThanAnAnswer($fields)) => self::OPTED_OUT,
             default => self::ADMITTED,
         };
+    }
+
+    /**
+     * Whether the message has something below its text, or is a voice note. An audio file is refused by the
+     * API too, but which file an id names, only the API knows.
+     */
+    private static function isMoreThanAnAnswer(#[\SensitiveParameter] array $fields): bool
+    {
+        $media = $fields['media'] ?? null;
+        if (is_array($media) && ($media['voice'] ?? null) === true) {
+            return true;
+        }
+        foreach (self::BELOW_A_TEXT as $name) {
+            if (self::isGiven($fields[$name] ?? null)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

@@ -55,6 +55,20 @@ class FlowsCalls
     }
 
     /**
+     * Take the address of your own server away from this Flow.
+     *
+     * @param  array{}  $fields  none today
+     * @param  array{idempotencyKey?: string, timeout?: int|float}  $options
+     */
+    public function deleteDataAddress(
+        #[\SensitiveParameter] string $id,
+        #[\SensitiveParameter] array $fields = [],
+        #[\SensitiveParameter] array $options = [],
+    ): void {
+        $this->client->call(Operation::of('deleteFlowDataAddress'), [$id], $fields, $options);
+    }
+
+    /**
      * Retire a live version at the provider.
      *
      * @param  array{}  $fields  none today
@@ -85,6 +99,34 @@ class FlowsCalls
         #[\SensitiveParameter] array $options = [],
     ): FlowDetail {
         return $this->client->call(Operation::of('showFlow'), [$id], $fields, $options);
+    }
+
+    /**
+     * What one person answered in a WhatsApp Flow of your project.
+     *
+     * @param  array{}  $fields  none today
+     * @param  array{timeout?: int|float}  $options
+     */
+    public function getAnswer(
+        #[\SensitiveParameter] string $id,
+        #[\SensitiveParameter] array $fields = [],
+        #[\SensitiveParameter] array $options = [],
+    ): ProjectFlowResponse {
+        return $this->client->call(Operation::of('showFlowResponse'), [$id], $fields, $options);
+    }
+
+    /**
+     * The address of your own server that this Flow asks for live information.
+     *
+     * @param  array{}  $fields  none today
+     * @param  array{timeout?: int|float}  $options
+     */
+    public function getDataAddress(
+        #[\SensitiveParameter] string $id,
+        #[\SensitiveParameter] array $fields = [],
+        #[\SensitiveParameter] array $options = [],
+    ): FlowDataAddress {
+        return $this->client->call(Operation::of('getFlowDataAddress'), [$id], $fields, $options);
     }
 
     /**
@@ -149,6 +191,31 @@ class FlowsCalls
     }
 
     /**
+     * What people answered in one WhatsApp Flow of your project, newest first.
+     *
+     * - `cursor`: The `meta.next_cursor` of the previous page, unchanged.
+     * - `limit`: How many answers to return, at most 200.
+     * - `since`: Only answers that came in at or after this instant.
+     * - `until`: Only answers that came in before this instant.
+     *
+     * @param  array{
+     *   cursor?: string,
+     *   limit?: int,
+     *   since?: string,
+     *   until?: string,
+     * }  $fields
+     * @param  array{timeout?: int|float}  $options
+     * @return Page<ProjectFlowResponse, ProjectFlowAnswerListMeta>
+     */
+    public function listAnswers(
+        #[\SensitiveParameter] string $id,
+        #[\SensitiveParameter] array $fields = [],
+        #[\SensitiveParameter] array $options = [],
+    ): Page {
+        return $this->client->call(Operation::of('listFlowAnswers'), [$id], $fields, $options);
+    }
+
+    /**
      * What this flow has published, newest first.
      *
      * - `environment`: The environment the flow lives in: its account's.
@@ -185,8 +252,27 @@ class FlowsCalls
         #[\SensitiveParameter] string $id,
         #[\SensitiveParameter] array $fields = [],
         #[\SensitiveParameter] array $options = [],
-    ): FlowVersionDetail {
+    ): FlowVersionDetail|ApprovalRequest {
         return $this->client->call(Operation::of('publishFlowVersion'), [$id], $fields, $options);
+    }
+
+    /**
+     * Name the address of your own server that this Flow asks for live information while a person fills it in, or
+     * change it.
+     *
+     * - `url`: An `https` address on the public internet, with no username or password in it.
+     *
+     * @param  array{
+     *   url: string,
+     * }  $fields
+     * @param  array{idempotencyKey?: string, timeout?: int|float}  $options
+     */
+    public function setDataAddress(
+        #[\SensitiveParameter] string $id,
+        #[\SensitiveParameter] array $fields,
+        #[\SensitiveParameter] array $options = [],
+    ): IssuedFlowDataAddress {
+        return $this->client->call(Operation::of('setFlowDataAddress'), [$id], $fields, $options);
     }
 
     /**
@@ -225,7 +311,7 @@ class FlowsCalls
         #[\SensitiveParameter] string $id,
         #[\SensitiveParameter] array $fields = [],
         #[\SensitiveParameter] array $options = [],
-    ): FlowValidationReport {
+    ): FlowValidationReport|ApprovalRequest {
         return $this->client->call(Operation::of('validateFlowDraft'), [$id], $fields, $options);
     }
 }

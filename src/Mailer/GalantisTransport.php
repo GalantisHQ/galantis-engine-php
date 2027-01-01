@@ -329,12 +329,13 @@ final class GalantisTransport extends AbstractTransport
             : Failure::keyed($error, $key);
     }
 
+    /** The code is the reason of the decision, the word to branch on. An answer without one is `message_refused`. */
     private static function refused(#[\SensitiveParameter] MessageSendResult $answer): GalantisError
     {
         $message = "Message {$answer->id} was refused, and nobody got it.";
 
         return new GalantisError(
-            code: 'message_refused',
+            code: $answer->decision->reason ?? 'message_refused',
             message: $message,
             fix: $answer->decision->fix ?? 'Look at the message in your console: it says why.',
             status: 202,

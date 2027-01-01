@@ -14,8 +14,7 @@ class ReadinessCalls
     public function __construct(protected readonly Client $client) {}
 
     /**
-     * Whom a send of an Engine project reaches now, on each channel, what is in the way, and whether it receives
-     * e-mail.
+     * Whom an Engine project reaches now on each channel, what is in the way, and whether it receives e-mail.
      *
      * - `environment`: The environment asked for, `production` where it is left out.
      *

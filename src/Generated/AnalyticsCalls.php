@@ -18,7 +18,13 @@ class AnalyticsCalls
      * by, the exclusions it applies and reports, how fresh it is, where it is read from and whether it can be stated
      * yet.
      *
-     * @param  array{}  $fields  none today
+     * - `limit`: How many metrics to return at most.
+     * - `cursor`: The `meta.next_cursor` of the previous answer, unchanged.
+     *
+     * @param  array{
+     *   limit?: int,
+     *   cursor?: string,
+     * }  $fields
      * @param  array{timeout?: int|float}  $options
      */
     public function listMetrics(

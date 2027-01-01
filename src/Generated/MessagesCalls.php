@@ -72,8 +72,8 @@ class MessagesCalls
     }
 
     /**
-     * Why one message of your Galantis Engine project did not arrive: whether it did, the check that refused it, the
-     * reason, what you can do, and the stop behind it.
+     * Why a message of your Engine project did not arrive: the check that refused it, the reason, what you can do
+     * and the stop behind it.
      *
      * - `environment`: The environment the message was sent in.
      *
@@ -147,8 +147,8 @@ class MessagesCalls
     }
 
     /**
-     * How one message you sent went, step by step, also a refused one: its status, the check that refused it, the
-     * reason and what you can do.
+     * How a message you sent went, step by step: its status, the check that refused it, the reason and what you can
+     * do.
      *
      * - `environment`: The environment the message was sent in.
      *
@@ -272,17 +272,16 @@ class MessagesCalls
     /**
      * Send one person one message: a text, a file or an approved template to a phone number, or an e-mail.
      *
-     * - `to`: The person's phone number with `+` and its country code, their e-mail address, or a magic recipient,
-     *   such as `wa:delivered`.
+     * - `to`: A phone number with `+` and country code, an e-mail address, or a magic recipient such as
+     *   `wa:delivered`.
      * - `channel`: The channel the message leaves on.
-     * - `channel_account_id`: The id of your number the message leaves from.
-     * - `category`: What the message is for: required with a live key, unless `to` names a magic recipient.
-     * - `text`: The words of a text message, or the plain text of an e-mail.
+     * - `channel_account_id`: The id of your number it leaves from.
+     * - `category`: What it is for: required with a live key, unless `to` is a magic recipient.
+     * - `text`: The words, or the plain text of an e-mail.
      * - `subject`: The subject of an e-mail, on one line.
-     * - `html`: An e-mail as html, at most 256 KB, or 75 KB in a marketing e-mail.
-     * - `from`: The sender of an e-mail: one address on a verified sending domain of yours, alone or as `Name
-     *   <address>`.
-     * - `reply_to`: Where an answer to an e-mail goes: any one address, written as in `from`.
+     * - `html`: An e-mail as html, at most 256 KB, or 75 KB for marketing.
+     * - `from`: The sender of an e-mail: an address on a verified sending domain.
+     * - `reply_to`: On an e-mail, the one address an answer goes to, as in `from`.
      * - `headers`: Headers of your own on an e-mail, by their name, such as `{"X-Order-Number": "1001"}`; at most 10
      *   of them (`headers_too_many`).
      * - `tags`: Labels of your own for an e-mail, such as `[{"name": "kind", "value": "order"}]`; at most 10 of them
@@ -302,40 +301,110 @@ class MessagesCalls
      * - `cc`: More people an e-mail goes to: one address as a text, or a list of them.
      * - `bcc`: As `cc`, for people whom nobody else who gets the e-mail sees.
      * - `media`: A stored file, sent with its caption.
-     * - `media.media_asset_id`: The id `uploadMediaAsset` answered for a picture, a video or a document.
+     * - `media.media_asset_id`: The id `uploadMediaAsset` answered.
      * - `media.caption`: The words shown with the file.
-     * - `media.file_name`: The name shown for a document, such as `invoice.pdf`.
-     * - `template`: To a phone number: an approved message template, by its `name` and `language`, both.
+     * - `media.file_name`: A document's name, such as `invoice.pdf`.
+     * - `media.voice`: True sends a recording as a voice note.
+     * - `buttons`: Answers the person can tap below the `text`: 1 to 3 (`buttons_count`).
+     * - `buttons[].id`: A short key of your own that says which one was chosen: 1 to 64 letters, digits and the
+     *   signs `_`, `-`, `.` and `:`, a limit of Galantis (`option_id_invalid`).
+     * - `buttons[].title`: What the button says: at most 20 characters (`interactive_title_too_long`), and not only
+     *   spaces (`interactive_member_blank`).
+     * - `list`: A list below the `text`: a button opens it and the person picks one row.
+     * - `list.button_label`: What the button that opens the list says: at most 20 characters
+     *   (`interactive_member_too_long`), and not only spaces (`interactive_member_blank`).
+     * - `list.section_title`: The words above the rows: at most 24 characters (`interactive_member_too_long`), and
+     *   not only spaces (`interactive_member_blank`).
+     * - `list.rows`: What the person can choose from: 1 to 10 rows (`list_rows_count`), in this order.
+     * - `list.rows[].id`: A short key of your own that says which one was chosen: 1 to 64 letters, digits and the
+     *   signs `_`, `-`, `.` and `:`, a limit of Galantis (`option_id_invalid`).
+     * - `list.rows[].title`: What the row says: at most 24 characters (`interactive_title_too_long`), and not only
+     *   spaces (`interactive_member_blank`).
+     * - `list.header`: A line above the `text`, of at most 60 characters (`interactive_member_too_long`).
+     * - `list.footer`: A line below the `text`, of at most 60 characters (`interactive_member_too_long`).
+     * - `link_button`: One button below the `text` that opens a web address.
+     * - `link_button.label`: What the button says: at most 20 characters (`interactive_member_too_long`), and not
+     *   only spaces (`interactive_member_blank`).
+     * - `link_button.url`: The whole web address the button opens.
+     * - `flow`: One button below the `text` that opens a Flow of your project.
+     * - `flow.flow_id`: The id of the Flow, as `listFlows` returns it.
+     * - `flow.button_label`: What the button that opens the Flow says, and not only spaces
+     *   (`interactive_member_blank`).
+     * - `product`: One product of your linked catalog, below the `text`.
+     * - `product.id`: The id of the product in the catalog linked to the number.
+     * - `product_list`: A titled list of products of your linked catalog, below the `text`.
+     * - `product_list.title`: What stands above the list: at most 60 characters, a limit of Galantis
+     *   (`interactive_member_too_long`), and not only spaces (`interactive_member_blank`).
+     * - `product_list.ids`: The ids of 2 to 30 products (`product_list_count`), in the order the person sees them,
+     *   each once (`product_id_repeated`).
+     * - `location_request`: `true` puts one button below the `text` with which the person can send you a location.
+     * - `location`: A place the person can open on a map.
+     * - `location.latitude`: From -90 to 90, as text: it is sent as you write it.
+     * - `location.longitude`: From -180 to 180, as `latitude`.
+     * - `location.name`: The name of the place, if you want one shown.
+     * - `location.address`: The address of the place, as `name`.
+     * - `contact_cards`: Contact cards the person can save: 1 to 10 (`contact_cards_count`).
+     * - `contact_cards[].formatted_name`: The name the person sees on the card: at most 255 characters, and not only
+     *   spaces (`contact_card_text_length`).
+     * - `contact_cards[].first_name`: The first name on its own, if you want one kept with the card.
+     * - `contact_cards[].phones`: The numbers on the card: 1 to 10 (`contact_card_phones_count`).
+     * - `contact_cards[].phones[].phone`: The number, with its country code.
+     * - `contact_cards[].phones[].label`: What kind of number it is, such as `Work`: at most 40 characters
+     *   (`contact_card_text_length`).
+     * - `sticker`: A sticker: one stored file that WhatsApp shows without a bubble.
+     * - `sticker.media_id`: The id `uploadMediaAsset` answered for the file: a WebP (`image/webp`) of at most 100
+     *   KB, also when it moves.
+     * - `reaction`: An emoji on a message the person sent you.
+     * - `reaction.message_id`: The message you react to: one this person sent you from the number in `to`, by its
+     *   `id` as `listReceivedMessages` returns it.
+     * - `reaction.emoji`: One emoji (`reaction_emoji_invalid`).
+     * - `template`: An approved message template, by `name` and `language`.
      * - `template.id`: An e-mail template, by the `id` `listEmailTemplates` answers.
      * - `template.name`: As `listTemplates` answers it.
      * - `template.language`: As `listTemplates` answers it.
-     * - `content_item_version`: A version of a message template: the `content_item_version` of `showTemplate`.
-     * - `variables`: The template's own details, by name: a text, such as `{"send.order_number": "1001"}`, or a list
-     *   of objects for one it repeats.
+     * - `template.offer_expires_at_ms`: When the limited offer ends, in milliseconds since 1970 UTC.
+     * - `template.location`: The place a template with a location in its header shows.
+     * - `template.location.latitude`: From -90 to 90, as text: it is shown as you write it.
+     * - `template.location.longitude`: From -180 to 180, as `latitude`.
+     * - `template.location.name`: The name of the place.
+     * - `template.location.address`: The address of the place, as `name`.
+     * - `template.products`: The products it shows, by their ids in the linked catalog.
+     * - `template.products_title`: The title above a list of products.
+     * - `template.code`: The sign-in code that a template with a `verification_code` brings, in its words and behind
+     *   its button.
+     * - `content_item_version`: The `content_item_version` of `showTemplate`.
+     * - `variables`: The template's details by name, such as `{"send.order_number": "1001"}`.
      * - `fallback`: A second message on another channel.
-     * - `fallback.to`: The address of the second message, written as `to`.
-     * - `fallback.channel`: The channel of the second message.
-     * - `fallback.channel_account_id`: The id of your number the message leaves from.
-     * - `fallback.text`: The words of a text message, or the plain text of an e-mail.
+     * - `fallback.to`: Its address.
+     * - `fallback.channel`: Its channel.
+     * - `fallback.channel_account_id`: The id of your number it leaves from.
+     * - `fallback.text`: The words, or the plain text of an e-mail.
      * - `fallback.subject`: The subject of an e-mail, on one line.
-     * - `fallback.html`: An e-mail as html, at most 256 KB, or 75 KB in a marketing e-mail.
-     * - `fallback.from`: The sender of an e-mail: one address on a verified sending domain of yours, alone or as
-     *   `Name <address>`.
-     * - `fallback.reply_to`: Where an answer to an e-mail goes: any one address, written as in `from`.
+     * - `fallback.html`: An e-mail as html, at most 256 KB, or 75 KB for marketing.
+     * - `fallback.from`: The sender of an e-mail: an address on a verified sending domain.
+     * - `fallback.reply_to`: On an e-mail, the one address an answer goes to, as in `from`.
      * - `fallback.media`: A stored file, sent with its caption.
-     * - `fallback.media.media_asset_id`: The id `uploadMediaAsset` answered for a picture, a video or a document.
+     * - `fallback.media.media_asset_id`: The id `uploadMediaAsset` answered.
      * - `fallback.media.caption`: The words shown with the file.
-     * - `fallback.media.file_name`: The name shown for a document, such as `invoice.pdf`.
-     * - `fallback.template`: To a phone number: an approved message template, by its `name` and `language`, both.
+     * - `fallback.media.file_name`: A document's name, such as `invoice.pdf`.
+     * - `fallback.media.voice`: True sends a recording as a voice note.
+     * - `fallback.template`: An approved message template, by `name` and `language`.
      * - `fallback.template.id`: An e-mail template, by the `id` `listEmailTemplates` answers.
      * - `fallback.template.name`: As `listTemplates` answers it.
      * - `fallback.template.language`: As `listTemplates` answers it.
-     * - `fallback.content_item_version`: A version of a message template: the `content_item_version` of
-     *   `showTemplate`.
-     * - `fallback.variables`: The template's own details, by name: a text, such as `{"send.order_number": "1001"}`,
-     *   or a list of objects for one it repeats.
-     * - `valid_for`: How many seconds this message may wait before it is not sent any more, counted from your call,
-     *   from its time with `scheduled_at`, or from the yes where a member has to say yes first.
+     * - `fallback.template.offer_expires_at_ms`: When the limited offer ends, in milliseconds since 1970 UTC.
+     * - `fallback.template.location`: The place a template with a location in its header shows.
+     * - `fallback.template.location.latitude`: From -90 to 90, as text: it is shown as you write it.
+     * - `fallback.template.location.longitude`: From -180 to 180, as `latitude`.
+     * - `fallback.template.location.name`: The name of the place.
+     * - `fallback.template.location.address`: The address of the place, as `name`.
+     * - `fallback.template.products`: The products it shows, by their ids in the linked catalog.
+     * - `fallback.template.products_title`: The title above a list of products.
+     * - `fallback.template.code`: The sign-in code that a template with a `verification_code` brings, in its words
+     *   and behind its button.
+     * - `fallback.content_item_version`: The `content_item_version` of `showTemplate`.
+     * - `fallback.variables`: The template's details by name, such as `{"send.order_number": "1001"}`.
+     * - `valid_for`: How many seconds it may wait before it is not sent any more.
      * - `scheduled_at`: When to send it, if not now.
      * - `consent_basis`: The yes you send on; it can only refuse.
      * - `consent_basis.consent_record_id`: The id of the consent record, from the `consent.granted` webhook.
@@ -367,11 +436,73 @@ class MessagesCalls
      *     media_asset_id: string,
      *     caption?: string|null,
      *     file_name?: string|null,
+     *     voice?: bool|null,
+     *   },
+     *   buttons?: list<array{
+     *     id: string,
+     *     title: string,
+     *   }>,
+     *   list?: array{
+     *     button_label: string,
+     *     section_title: string,
+     *     rows: list<array{
+     *       id: string,
+     *       title: string,
+     *     }>,
+     *     header?: string|null,
+     *     footer?: string|null,
+     *   },
+     *   link_button?: array{
+     *     label: string,
+     *     url: string,
+     *   },
+     *   flow?: array{
+     *     flow_id: string,
+     *     button_label: string,
+     *   },
+     *   product?: array{
+     *     id: string,
+     *   },
+     *   product_list?: array{
+     *     title: string,
+     *     ids: list<string>,
+     *   },
+     *   location_request?: bool,
+     *   location?: array{
+     *     latitude: string,
+     *     longitude: string,
+     *     name?: string,
+     *     address?: string,
+     *   },
+     *   contact_cards?: list<array{
+     *     formatted_name: string,
+     *     first_name?: string,
+     *     phones: list<array{
+     *       phone: string,
+     *       label?: string,
+     *     }>,
+     *   }>,
+     *   sticker?: array{
+     *     media_id: string,
+     *   },
+     *   reaction?: array{
+     *     message_id: string,
+     *     emoji: string|null,
      *   },
      *   template?: array{
      *     id?: string,
      *     name?: string,
      *     language?: string,
+     *     offer_expires_at_ms?: int,
+     *     location?: array{
+     *       latitude: string,
+     *       longitude: string,
+     *       name: string,
+     *       address: string,
+     *     },
+     *     products?: list<string>,
+     *     products_title?: string,
+     *     code?: string,
      *   },
      *   content_item_version?: string,
      *   variables?: array<string, string|int|list<array<string, string|int>|\stdClass>>|\stdClass,
@@ -388,11 +519,22 @@ class MessagesCalls
      *       media_asset_id: string,
      *       caption?: string|null,
      *       file_name?: string|null,
+     *       voice?: bool|null,
      *     },
      *     template?: array{
      *       id?: string,
      *       name?: string,
      *       language?: string,
+     *       offer_expires_at_ms?: int,
+     *       location?: array{
+     *         latitude: string,
+     *         longitude: string,
+     *         name: string,
+     *         address: string,
+     *       },
+     *       products?: list<string>,
+     *       products_title?: string,
+     *       code?: string,
      *     },
      *     content_item_version?: string,
      *     variables?: array<string, string|int|list<array<string, string|int>|\stdClass>>|\stdClass,
@@ -416,18 +558,16 @@ class MessagesCalls
      * Send up to 100 messages in one call, each to one person.
      *
      * - `messages`: The messages, each as `sendMessage` takes one.
-     * - `messages[].to`: The person's phone number with `+` and its country code, their e-mail address, or a magic
-     *   recipient, such as `wa:delivered`.
+     * - `messages[].to`: A phone number with `+` and country code, an e-mail address, or a magic recipient such as
+     *   `wa:delivered`.
      * - `messages[].channel`: The channel the message leaves on.
-     * - `messages[].channel_account_id`: The id of your number the message leaves from.
-     * - `messages[].category`: What the message is for: required with a live key, unless `to` names a magic
-     *   recipient.
-     * - `messages[].text`: The words of a text message, or the plain text of an e-mail.
+     * - `messages[].channel_account_id`: The id of your number it leaves from.
+     * - `messages[].category`: What it is for: required with a live key, unless `to` is a magic recipient.
+     * - `messages[].text`: The words, or the plain text of an e-mail.
      * - `messages[].subject`: The subject of an e-mail, on one line.
-     * - `messages[].html`: An e-mail as html, at most 256 KB, or 75 KB in a marketing e-mail.
-     * - `messages[].from`: The sender of an e-mail: one address on a verified sending domain of yours, alone or as
-     *   `Name <address>`.
-     * - `messages[].reply_to`: Where an answer to an e-mail goes: any one address, written as in `from`.
+     * - `messages[].html`: An e-mail as html, at most 256 KB, or 75 KB for marketing.
+     * - `messages[].from`: The sender of an e-mail: an address on a verified sending domain.
+     * - `messages[].reply_to`: On an e-mail, the one address an answer goes to, as in `from`.
      * - `messages[].headers`: Headers of your own on an e-mail, by their name, such as `{"X-Order-Number": "1001"}`;
      *   at most 10 of them (`headers_too_many`).
      * - `messages[].tags`: Labels of your own for an e-mail, such as `[{"name": "kind", "value": "order"}]`; at most
@@ -447,19 +587,81 @@ class MessagesCalls
      * - `messages[].cc`: More people an e-mail goes to: one address as a text, or a list of them.
      * - `messages[].bcc`: As `cc`, for people whom nobody else who gets the e-mail sees.
      * - `messages[].media`: A stored file, sent with its caption.
-     * - `messages[].media.media_asset_id`: The id `uploadMediaAsset` answered for a picture, a video or a document.
+     * - `messages[].media.media_asset_id`: The id `uploadMediaAsset` answered.
      * - `messages[].media.caption`: The words shown with the file.
-     * - `messages[].media.file_name`: The name shown for a document, such as `invoice.pdf`.
-     * - `messages[].template`: To a phone number: an approved message template, by its `name` and `language`, both.
+     * - `messages[].media.file_name`: A document's name, such as `invoice.pdf`.
+     * - `messages[].media.voice`: True sends a recording as a voice note.
+     * - `messages[].buttons`: Answers the person can tap below the `text`: 1 to 3 (`buttons_count`).
+     * - `messages[].buttons[].id`: A short key of your own that says which one was chosen: 1 to 64 letters, digits
+     *   and the signs `_`, `-`, `.` and `:`, a limit of Galantis (`option_id_invalid`).
+     * - `messages[].buttons[].title`: What the button says: at most 20 characters (`interactive_title_too_long`),
+     *   and not only spaces (`interactive_member_blank`).
+     * - `messages[].list`: A list below the `text`: a button opens it and the person picks one row.
+     * - `messages[].list.button_label`: What the button that opens the list says: at most 20 characters
+     *   (`interactive_member_too_long`), and not only spaces (`interactive_member_blank`).
+     * - `messages[].list.section_title`: The words above the rows: at most 24 characters
+     *   (`interactive_member_too_long`), and not only spaces (`interactive_member_blank`).
+     * - `messages[].list.rows`: What the person can choose from: 1 to 10 rows (`list_rows_count`), in this order.
+     * - `messages[].list.rows[].id`: A short key of your own that says which one was chosen: 1 to 64 letters, digits
+     *   and the signs `_`, `-`, `.` and `:`, a limit of Galantis (`option_id_invalid`).
+     * - `messages[].list.rows[].title`: What the row says: at most 24 characters (`interactive_title_too_long`), and
+     *   not only spaces (`interactive_member_blank`).
+     * - `messages[].list.header`: A line above the `text`, of at most 60 characters (`interactive_member_too_long`).
+     * - `messages[].list.footer`: A line below the `text`, of at most 60 characters (`interactive_member_too_long`).
+     * - `messages[].link_button`: One button below the `text` that opens a web address.
+     * - `messages[].link_button.label`: What the button says: at most 20 characters (`interactive_member_too_long`),
+     *   and not only spaces (`interactive_member_blank`).
+     * - `messages[].link_button.url`: The whole web address the button opens.
+     * - `messages[].flow`: One button below the `text` that opens a Flow of your project.
+     * - `messages[].flow.flow_id`: The id of the Flow, as `listFlows` returns it.
+     * - `messages[].flow.button_label`: What the button that opens the Flow says, and not only spaces
+     *   (`interactive_member_blank`).
+     * - `messages[].product`: One product of your linked catalog, below the `text`.
+     * - `messages[].product.id`: The id of the product in the catalog linked to the number.
+     * - `messages[].product_list`: A titled list of products of your linked catalog, below the `text`.
+     * - `messages[].product_list.title`: What stands above the list: at most 60 characters, a limit of Galantis
+     *   (`interactive_member_too_long`), and not only spaces (`interactive_member_blank`).
+     * - `messages[].product_list.ids`: The ids of 2 to 30 products (`product_list_count`), in the order the person
+     *   sees them, each once (`product_id_repeated`).
+     * - `messages[].location_request`: `true` puts one button below the `text` with which the person can send you a
+     *   location.
+     * - `messages[].location`: A place the person can open on a map.
+     * - `messages[].location.latitude`: From -90 to 90, as text: it is sent as you write it.
+     * - `messages[].location.longitude`: From -180 to 180, as `latitude`.
+     * - `messages[].location.name`: The name of the place, if you want one shown.
+     * - `messages[].location.address`: The address of the place, as `name`.
+     * - `messages[].contact_cards`: Contact cards the person can save: 1 to 10 (`contact_cards_count`).
+     * - `messages[].contact_cards[].formatted_name`: The name the person sees on the card: at most 255 characters,
+     *   and not only spaces (`contact_card_text_length`).
+     * - `messages[].contact_cards[].first_name`: The first name on its own, if you want one kept with the card.
+     * - `messages[].contact_cards[].phones`: The numbers on the card: 1 to 10 (`contact_card_phones_count`).
+     * - `messages[].contact_cards[].phones[].phone`: The number, with its country code.
+     * - `messages[].contact_cards[].phones[].label`: What kind of number it is, such as `Work`: at most 40
+     *   characters (`contact_card_text_length`).
+     * - `messages[].sticker`: A sticker: one stored file that WhatsApp shows without a bubble.
+     * - `messages[].sticker.media_id`: The id `uploadMediaAsset` answered for the file: a WebP (`image/webp`) of at
+     *   most 100 KB, also when it moves.
+     * - `messages[].reaction`: An emoji on a message the person sent you.
+     * - `messages[].reaction.message_id`: The message you react to: one this person sent you from the number in
+     *   `to`, by its `id` as `listReceivedMessages` returns it.
+     * - `messages[].reaction.emoji`: One emoji (`reaction_emoji_invalid`).
+     * - `messages[].template`: An approved message template, by `name` and `language`.
      * - `messages[].template.id`: An e-mail template, by the `id` `listEmailTemplates` answers.
      * - `messages[].template.name`: As `listTemplates` answers it.
      * - `messages[].template.language`: As `listTemplates` answers it.
-     * - `messages[].content_item_version`: A version of a message template: the `content_item_version` of
-     *   `showTemplate`.
-     * - `messages[].variables`: The template's own details, by name: a text, such as `{"send.order_number":
-     *   "1001"}`, or a list of objects for one it repeats.
-     * - `messages[].valid_for`: How many seconds this message may wait before it is not sent any more, counted from
-     *   your call, from its time with `scheduled_at`, or from the yes where a member has to say yes first.
+     * - `messages[].template.offer_expires_at_ms`: When the limited offer ends, in milliseconds since 1970 UTC.
+     * - `messages[].template.location`: The place a template with a location in its header shows.
+     * - `messages[].template.location.latitude`: From -90 to 90, as text: it is shown as you write it.
+     * - `messages[].template.location.longitude`: From -180 to 180, as `latitude`.
+     * - `messages[].template.location.name`: The name of the place.
+     * - `messages[].template.location.address`: The address of the place, as `name`.
+     * - `messages[].template.products`: The products it shows, by their ids in the linked catalog.
+     * - `messages[].template.products_title`: The title above a list of products.
+     * - `messages[].template.code`: The sign-in code that a template with a `verification_code` brings, in its words
+     *   and behind its button.
+     * - `messages[].content_item_version`: The `content_item_version` of `showTemplate`.
+     * - `messages[].variables`: The template's details by name, such as `{"send.order_number": "1001"}`.
+     * - `messages[].valid_for`: How many seconds it may wait before it is not sent any more.
      * - `messages[].scheduled_at`: When to send it, if not now.
      * - `messages[].consent_basis`: The yes you send on; it can only refuse.
      * - `messages[].consent_basis.consent_record_id`: The id of the consent record, from the `consent.granted`
@@ -493,11 +695,73 @@ class MessagesCalls
      *       media_asset_id: string,
      *       caption?: string|null,
      *       file_name?: string|null,
+     *       voice?: bool|null,
+     *     },
+     *     buttons?: list<array{
+     *       id: string,
+     *       title: string,
+     *     }>,
+     *     list?: array{
+     *       button_label: string,
+     *       section_title: string,
+     *       rows: list<array{
+     *         id: string,
+     *         title: string,
+     *       }>,
+     *       header?: string|null,
+     *       footer?: string|null,
+     *     },
+     *     link_button?: array{
+     *       label: string,
+     *       url: string,
+     *     },
+     *     flow?: array{
+     *       flow_id: string,
+     *       button_label: string,
+     *     },
+     *     product?: array{
+     *       id: string,
+     *     },
+     *     product_list?: array{
+     *       title: string,
+     *       ids: list<string>,
+     *     },
+     *     location_request?: bool,
+     *     location?: array{
+     *       latitude: string,
+     *       longitude: string,
+     *       name?: string,
+     *       address?: string,
+     *     },
+     *     contact_cards?: list<array{
+     *       formatted_name: string,
+     *       first_name?: string,
+     *       phones: list<array{
+     *         phone: string,
+     *         label?: string,
+     *       }>,
+     *     }>,
+     *     sticker?: array{
+     *       media_id: string,
+     *     },
+     *     reaction?: array{
+     *       message_id: string,
+     *       emoji: string|null,
      *     },
      *     template?: array{
      *       id?: string,
      *       name?: string,
      *       language?: string,
+     *       offer_expires_at_ms?: int,
+     *       location?: array{
+     *         latitude: string,
+     *         longitude: string,
+     *         name: string,
+     *         address: string,
+     *       },
+     *       products?: list<string>,
+     *       products_title?: string,
+     *       code?: string,
      *     },
      *     content_item_version?: string,
      *     variables?: array<string, string|int|list<array<string, string|int>|\stdClass>>|\stdClass,

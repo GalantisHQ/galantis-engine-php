@@ -16,7 +16,7 @@ final readonly class ConversationProductLeftOut
     ];
 
     /**
-     * @param  'gone'|'store_unread'|'not_on_sale'|'excluded'|'not_on_online_store'|'online_store_unread'|'link_off_the_store'|'store_address_unproven'|'store_address_unstated'|'handle_unstated'|'other_currency'|'not_in_catalog_read'|'catalog_read_not_standing'|'duplicate_retailer_id'|'no_currency'|'unrecognised_currency'|'not_approved'|'availability_unknown'|'out_of_stock'|string  $reason
+     * @param  'gone'|'store_unread'|'not_on_sale'|'excluded'|'not_on_online_store'|'online_store_unread'|'link_off_the_store'|'store_address_unproven'|'store_address_unstated'|'handle_unstated'|'other_currency'|'not_in_catalog_read'|'catalog_read_not_standing'|'duplicate_retailer_id'|'no_currency'|'unrecognised_currency'|'not_approved'|'availability_unknown'|'out_of_stock'|'hidden'|string  $reason
      */
     public function __construct(
         public string $variant_reference,

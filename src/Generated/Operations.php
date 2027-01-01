@@ -21,6 +21,15 @@ final class Operations
             'pages' => null,
             'answer' => SignUpForm::class,
         ],
+        'attachCatalogConnection' => [
+            'method' => 'POST',
+            'path' => '/connections/catalog/attach',
+            'query' => [],
+            'body' => 'json',
+            'idempotency' => 'required',
+            'pages' => null,
+            'answer' => CatalogConnectionCard::class,
+        ],
         'attachContactIdentity' => [
             'method' => 'POST',
             'path' => '/contacts/{id}/identities',
@@ -71,6 +80,15 @@ final class Operations
             'idempotency' => 'required',
             'pages' => null,
             'answer' => MessageCanceled::class,
+        ],
+        'checkCatalogConnection' => [
+            'method' => 'POST',
+            'path' => '/connections/catalog/check',
+            'query' => [],
+            'body' => 'json',
+            'idempotency' => 'required',
+            'pages' => null,
+            'answer' => CatalogConnectionCard::class,
         ],
         'checkSendingDomain' => [
             'method' => 'POST',
@@ -206,7 +224,7 @@ final class Operations
             'body' => 'json',
             'idempotency' => 'required',
             'pages' => null,
-            'answer' => TemplateDetail::class,
+            'answer' => ['one', TemplateDetail::class, ApprovalRequest::class],
         ],
         'createWebhookEndpoint' => [
             'method' => 'POST',
@@ -245,6 +263,15 @@ final class Operations
             'query' => [
                 'environment' => 'plain',
             ],
+            'body' => null,
+            'idempotency' => 'required',
+            'pages' => null,
+            'answer' => null,
+        ],
+        'deleteFlowDataAddress' => [
+            'method' => 'DELETE',
+            'path' => '/flows/{id}/data-address',
+            'query' => [],
             'body' => null,
             'idempotency' => 'required',
             'pages' => null,
@@ -318,6 +345,15 @@ final class Operations
             'idempotency' => 'required',
             'pages' => null,
             'answer' => ['one', FlowVersionDetail::class, ApprovalRequest::class],
+        ],
+        'detachCatalogConnection' => [
+            'method' => 'POST',
+            'path' => '/connections/catalog/detach',
+            'query' => [],
+            'body' => 'json',
+            'idempotency' => 'required',
+            'pages' => null,
+            'answer' => CatalogConnectionCard::class,
         ],
         'discardTemplateChanges' => [
             'method' => 'DELETE',
@@ -416,6 +452,15 @@ final class Operations
             'pages' => null,
             'answer' => EmailTemplateVersion::class,
         ],
+        'getFlowDataAddress' => [
+            'method' => 'GET',
+            'path' => '/flows/{id}/data-address',
+            'query' => [],
+            'body' => null,
+            'idempotency' => 'none',
+            'pages' => null,
+            'answer' => FlowDataAddress::class,
+        ],
         'getMessageContent' => [
             'method' => 'GET',
             'path' => '/messages/{id}/content',
@@ -481,7 +526,10 @@ final class Operations
         'listContactFields' => [
             'method' => 'GET',
             'path' => '/contacts/fields',
-            'query' => [],
+            'query' => [
+                'limit' => 'plain',
+                'cursor' => 'plain',
+            ],
             'body' => null,
             'idempotency' => 'none',
             'pages' => null,
@@ -555,6 +603,20 @@ final class Operations
             'pages' => 'cursor',
             'answer' => EventList::class,
         ],
+        'listFlowAnswers' => [
+            'method' => 'GET',
+            'path' => '/flows/{id}/answers',
+            'query' => [
+                'cursor' => 'plain',
+                'limit' => 'plain',
+                'since' => 'plain',
+                'until' => 'plain',
+            ],
+            'body' => null,
+            'idempotency' => 'none',
+            'pages' => 'cursor',
+            'answer' => ProjectFlowAnswerList::class,
+        ],
         'listFlowVersions' => [
             'method' => 'GET',
             'path' => '/flows/{id}/versions',
@@ -619,7 +681,10 @@ final class Operations
         'listMetricCatalogue' => [
             'method' => 'GET',
             'path' => '/analytics/metrics',
-            'query' => [],
+            'query' => [
+                'limit' => 'plain',
+                'cursor' => 'plain',
+            ],
             'body' => null,
             'idempotency' => 'none',
             'pages' => null,
@@ -682,7 +747,10 @@ final class Operations
         'listSendingDomains' => [
             'method' => 'GET',
             'path' => '/sending-domains',
-            'query' => [],
+            'query' => [
+                'limit' => 'plain',
+                'cursor' => 'plain',
+            ],
             'body' => null,
             'idempotency' => 'none',
             'pages' => null,
@@ -751,6 +819,8 @@ final class Operations
                 'details_unfinished' => 'plain',
                 'sort' => 'plain',
                 'languages' => 'plain',
+                'limit' => 'plain',
+                'cursor' => 'plain',
             ],
             'body' => null,
             'idempotency' => 'none',
@@ -777,6 +847,8 @@ final class Operations
             'path' => '/webhook-endpoints',
             'query' => [
                 'environment' => 'plain',
+                'limit' => 'plain',
+                'cursor' => 'plain',
             ],
             'body' => null,
             'idempotency' => 'none',
@@ -823,7 +895,7 @@ final class Operations
             'body' => null,
             'idempotency' => 'required',
             'pages' => null,
-            'answer' => FlowVersionDetail::class,
+            'answer' => ['one', FlowVersionDetail::class, ApprovalRequest::class],
         ],
         'publishSignUpForm' => [
             'method' => 'POST',
@@ -939,7 +1011,7 @@ final class Operations
             'body' => 'json',
             'idempotency' => 'required',
             'pages' => null,
-            'answer' => TemplateQueuedEdit::class,
+            'answer' => ['one', TemplateQueuedEdit::class, ApprovalRequest::class],
         ],
         'sendMessage' => [
             'method' => 'POST',
@@ -970,6 +1042,33 @@ final class Operations
             'pages' => null,
             'answer' => WebhookDelivery::class,
         ],
+        'setCatalogOrdering' => [
+            'method' => 'POST',
+            'path' => '/connections/catalog/ordering',
+            'query' => [],
+            'body' => 'json',
+            'idempotency' => 'required',
+            'pages' => null,
+            'answer' => ['one', CatalogConnectionCard::class, ApprovalRequest::class],
+        ],
+        'setCatalogVisibility' => [
+            'method' => 'POST',
+            'path' => '/connections/catalog/visibility',
+            'query' => [],
+            'body' => 'json',
+            'idempotency' => 'required',
+            'pages' => null,
+            'answer' => ['one', CatalogConnectionCard::class, ApprovalRequest::class],
+        ],
+        'setFlowDataAddress' => [
+            'method' => 'PUT',
+            'path' => '/flows/{id}/data-address',
+            'query' => [],
+            'body' => 'json',
+            'idempotency' => 'required',
+            'pages' => null,
+            'answer' => IssuedFlowDataAddress::class,
+        ],
         'showBulkSuppression' => [
             'method' => 'GET',
             'path' => '/contacts/bulk-suppressions/{id}',
@@ -982,11 +1081,22 @@ final class Operations
         'showCatalogConnection' => [
             'method' => 'GET',
             'path' => '/connections/catalog',
-            'query' => [],
+            'query' => [
+                'channel_account_id' => 'plain',
+            ],
             'body' => null,
             'idempotency' => 'none',
             'pages' => null,
             'answer' => CatalogConnectionCard::class,
+        ],
+        'showChannelAccountDisplayName' => [
+            'method' => 'GET',
+            'path' => '/channel-accounts/{channel_account}/display-name',
+            'query' => [],
+            'body' => null,
+            'idempotency' => 'none',
+            'pages' => null,
+            'answer' => NumberDisplayName::class,
         ],
         'showChannelAccountHealth' => [
             'method' => 'GET',
@@ -1103,6 +1213,15 @@ final class Operations
             'idempotency' => 'none',
             'pages' => null,
             'answer' => FlowDetail::class,
+        ],
+        'showFlowResponse' => [
+            'method' => 'GET',
+            'path' => '/flow-responses/{id}',
+            'query' => [],
+            'body' => null,
+            'idempotency' => 'none',
+            'pages' => null,
+            'answer' => ProjectFlowResponse::class,
         ],
         'showFlowVersion' => [
             'method' => 'GET',
@@ -1373,7 +1492,7 @@ final class Operations
             'body' => null,
             'idempotency' => 'required',
             'pages' => null,
-            'answer' => FlowValidationReport::class,
+            'answer' => ['one', FlowValidationReport::class, ApprovalRequest::class],
         ],
         'withdrawEmailTemplateVersion' => [
             'method' => 'POST',
@@ -1424,6 +1543,8 @@ final class Operations
         'wa:24h-window-closed' => 'free text is refused with `service_window_closed`, which `sendMessage` answers as `whatsapp_window_closed`, and a template is delivered',
         'wa:opted-out' => 'an order update sent to it with an API key is refused with `consent_revoked`',
         'wa:quiet-hours' => 'held for quiet hours, then sent and delivered',
+        'wa:tapped' => 'sent, then delivered, then the person taps the first of its buttons, or the first row of its list, and a message with nothing to choose is only sent and delivered',
+        'wa:flow-completed' => 'sent, then delivered, then, in a Galantis Engine project, the person fills in its Flow with the first choice of each question, and any other message is only sent and delivered',
     ];
 
     /**

@@ -10,6 +10,7 @@ final readonly class TemplateList
 {
     public const SHAPE = [
         'data' => ['list', TemplateSummary::class],
+        'meta' => ['maybe', TemplateListMeta::class],
         'product_carousel_offered' => ['maybe', 'bool'],
         'cart_reply_live' => ['maybe', 'bool'],
         'details_unfinished_count' => 'int',
@@ -22,6 +23,7 @@ final readonly class TemplateList
      */
     public function __construct(
         public array $data,
+        public ?TemplateListMeta $meta,
         public ?bool $product_carousel_offered,
         public ?bool $cart_reply_live,
         public int $details_unfinished_count,

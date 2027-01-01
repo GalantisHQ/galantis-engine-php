@@ -17,6 +17,7 @@ final readonly class Message
         'sent_with' => ['null', 'string'],
         'recipient_role' => ['null', MessageRecipientRole::class],
         'copies' => ['null', ['list', SentMessageCopy::class]],
+        'bounced_at' => ['null', 'string'],
         'reported_as_spam_at' => ['null', 'string'],
     ];
 
@@ -33,6 +34,7 @@ final readonly class Message
         public ?string $sent_with,
         public MessageRecipientRole|string|null $recipient_role,
         public ?array $copies,
+        public ?string $bounced_at,
         public ?string $reported_as_spam_at,
     ) {}
 }

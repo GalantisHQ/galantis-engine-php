@@ -47,7 +47,8 @@ final class GalantisMailException extends RuntimeException implements Unrecovera
             idempotencyKey: str_contains($error->idempotencyKey ?? '', '@') ? null : $error->idempotencyKey,
         );
 
-        $rules = array_values(array_unique(array_map(self::ruleOf(...), $details)));
+        // The rule of a refused message is its code: that word is said once.
+        $rules = array_diff(array_unique(array_map(self::ruleOf(...), $details)), ["`{$clean->code}`"]);
         $fixes = array_values(array_unique(array_filter(array_column($details, 'fix'), is_string(...))));
         // That advice names an option of a call, which a mail does not have, so another one takes its place.
         $unsure = str_contains($clean->fix, Failure::SAME_CALL_AGAIN);

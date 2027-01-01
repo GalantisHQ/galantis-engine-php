@@ -17,11 +17,13 @@ final readonly class ApprovalRequestArguments
         'start_now' => ['maybe', 'bool'],
         'languages' => ['maybe', ['list', 'string']],
         'product_cards' => ['maybe', 'bool'],
+        'approve_first' => ['maybe', 'bool'],
     ];
 
     /**
      * @param  'campaign_zone'|'contact_zone'|string|null  $send_in
      * @param  list<string>|null  $languages
+     * @param  true|bool|null  $approve_first
      */
     public function __construct(
         public ?string $start_at,
@@ -32,5 +34,6 @@ final readonly class ApprovalRequestArguments
         public ?bool $start_now,
         public ?array $languages,
         public ?bool $product_cards,
+        public ?bool $approve_first,
     ) {}
 }

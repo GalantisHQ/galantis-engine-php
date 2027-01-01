@@ -25,6 +25,8 @@ class WebhooksCalls
      * - `fixed_header.value`: The value of this header.
      * - `include_received_mail`: Send the sender, the subject and the text of a received email with its
      *   `message.received` event, in `received_mail`.
+     * - `include_shown_prices`: Send the price that WhatsApp showed the person on each line of a cart with the
+     *   `message.received` event of that cart.
      * - `environment`: Optional.
      *
      * @param  array{
@@ -36,6 +38,7 @@ class WebhooksCalls
      *     value: string,
      *   }|null,
      *   include_received_mail?: bool,
+     *   include_shown_prices?: bool,
      *   environment?: 'production'|'sandbox',
      * }  $fields
      * @param  array{idempotencyKey?: string, timeout?: int|float}  $options
@@ -105,9 +108,13 @@ class WebhooksCalls
      * The project's webhook endpoints.
      *
      * - `environment`: The environment the endpoints and deliveries are read or written in.
+     * - `limit`: How many endpoints to return at most.
+     * - `cursor`: The `meta.next_cursor` of the previous answer, unchanged.
      *
      * @param  array{
      *   environment?: 'production'|'sandbox',
+     *   limit?: int,
+     *   cursor?: string,
      * }  $fields
      * @param  array{timeout?: int|float}  $options
      */

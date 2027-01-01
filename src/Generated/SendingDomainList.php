@@ -10,6 +10,7 @@ final readonly class SendingDomainList
 {
     public const SHAPE = [
         'data' => ['list', SendingDomain::class],
+        'meta' => ['maybe', SendingDomainListMeta::class],
         'fallback_sender' => SendingDomainFallbackSender::class,
         'default_sender' => ['maybe', SendingDomainDefaultSender::class],
         'suggested_domain' => ['null', SendingDomainSuggestion::class],
@@ -20,6 +21,7 @@ final readonly class SendingDomainList
      */
     public function __construct(
         public array $data,
+        public ?SendingDomainListMeta $meta,
         public SendingDomainFallbackSender $fallback_sender,
         public ?SendingDomainDefaultSender $default_sender,
         public ?SendingDomainSuggestion $suggested_domain,

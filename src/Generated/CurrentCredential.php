@@ -15,12 +15,14 @@ final readonly class CurrentCredential
         'environment' => ['maybe', CurrentCredentialEnvironment::class],
         'workspace_name' => ['maybe', 'string'],
         'operations' => ['maybe', ['list', 'string']],
+        'refused_operations' => ['maybe', ['list', 'string']],
     ];
 
     /**
-     * @param  list<'contacts:read'|'contacts:write'|'contacts:erase'|'consent:read'|'consent:write'|'conversations:read'|'conversations:write'|'messages:read'|'messages:send'|'templates:read'|'templates:write'|'flows:read'|'flows:write'|'events:read'|'events:write'|'conversions:write'|'campaigns:read'|'campaigns:write'|'automations:read'|'automations:write'|'analytics:read'|'webhooks:read'|'webhooks:manage'|'developer:read'|'connections:read'|'billing:read'|'projects:read'|'projects:write'|'commerce:read'|'commerce:write'|'sender_identities:read'|'sender_identities:manage'|'sign_up_forms:read'|'sign_up_forms:manage'|string>  $scopes
+     * @param  list<'contacts:read'|'contacts:write'|'contacts:erase'|'consent:read'|'consent:write'|'conversations:read'|'conversations:write'|'messages:read'|'messages:send'|'templates:read'|'templates:write'|'flows:read'|'flows:write'|'events:read'|'events:write'|'conversions:write'|'campaigns:read'|'campaigns:write'|'automations:read'|'automations:write'|'analytics:read'|'webhooks:read'|'webhooks:manage'|'developer:read'|'connections:read'|'billing:read'|'projects:read'|'projects:write'|'commerce:read'|'commerce:write'|'sender_identities:read'|'sender_identities:manage'|'sign_up_forms:read'|'sign_up_forms:manage'|'audiences:read'|'audiences:write'|'storefront:read'|'storefront:write'|'settings:read'|'settings:write'|'products:write'|'connections:manage'|'consent:stop'|string>  $scopes
      * @param  list<'ai.builder.enabled'|'ai.evaluator.enabled'|'ai.topic_semantics.enabled'|'inbox.enabled'|'campaigns.enabled'|'automations.enabled'|'judgeme'|'whatsapp.channel_accounts.max'|'back_in_stock'|'automations.flows.max'|'developer_platform.enabled'|'contacts.max'|'email.enabled'|string>|null  $modules
      * @param  list<string>|null  $operations
+     * @param  list<string>|null  $refused_operations
      */
     public function __construct(
         public array $scopes,
@@ -29,5 +31,6 @@ final readonly class CurrentCredential
         public CurrentCredentialEnvironment|string|null $environment,
         public ?string $workspace_name,
         public ?array $operations,
+        public ?array $refused_operations,
     ) {}
 }

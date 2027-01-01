@@ -13,6 +13,8 @@ final readonly class ApprovalRequest
         'state' => 'string',
         'act' => 'string',
         'operation_id' => 'string',
+        'sentence' => ['maybe', 'string'],
+        'permission' => ['maybe', 'string'],
         'subject' => ApprovalRequestSubject::class,
         'arguments' => ApprovalRequestArguments::class,
         'requested_by' => ApprovalRequestRequestedBy::class,
@@ -25,28 +27,35 @@ final readonly class ApprovalRequest
         'answered_at' => ['null', 'string'],
         'answered_by_member_id' => ['null', 'string'],
         'answered_by_name' => ['null', 'string'],
+        'may_have_been_done' => ['maybe', 'bool'],
         'correlation_id' => 'string',
         'review_url' => ['maybe', 'string'],
         'message' => ['maybe', 'string'],
         'seen' => ['maybe', 'string'],
+        'being_carried_out' => ['maybe', 'bool'],
         'answered_by' => ['maybe', ApprovalMember::class],
         'requester' => ['maybe', ApprovalRequestRequester::class],
         'window_counted_from' => ['maybe', 'string'],
         'waiting_message' => ['maybe', ApprovalRequestWaitingMessage::class],
+        'changes' => ['maybe', ['list', ApprovalRequestChanges::class]],
+        'statement' => ['maybe', ApprovalRequestStatement::class],
         'impact' => ['maybe', ApprovalRequestImpact::class],
     ];
 
     /**
      * @param  'waiting'|'done'|'declined'|'expired'|'closed'|'failed'|'unconfirmed'|string  $state
-     * @param  'send_now'|'schedule'|'stop'|'publish'|'resume'|'file'|'create_project'|'send_message'|string  $act
-     * @param  'subject_changed'|'subject_discarded'|'done_elsewhere'|'paused_instead'|'finished'|'replaced'|'subject_archived'|'access_removed'|'plan_changed'|'workspace_unavailable'|'offer_ended'|string|null  $closed_reason
+     * @param  'send_now'|'schedule'|'stop'|'publish'|'resume'|'file'|'create_project'|'send_message'|'change'|string  $act
+     * @param  'subject_changed'|'subject_discarded'|'done_elsewhere'|'paused_instead'|'finished'|'replaced'|'subject_archived'|'access_removed'|'plan_changed'|'workspace_unavailable'|'offer_ended'|'person_erased'|string|null  $closed_reason
      * @param  'program_utility_floor_pending'|string|null  $held_because
+     * @param  list<ApprovalRequestChanges>|null  $changes
      */
     public function __construct(
         public string $id,
         public string $state,
         public string $act,
         public string $operation_id,
+        public ?string $sentence,
+        public ?string $permission,
         public ApprovalRequestSubject $subject,
         public ApprovalRequestArguments $arguments,
         public ApprovalRequestRequestedBy $requested_by,
@@ -59,14 +68,18 @@ final readonly class ApprovalRequest
         public ?string $answered_at,
         public ?string $answered_by_member_id,
         public ?string $answered_by_name,
+        public ?bool $may_have_been_done,
         public string $correlation_id,
         public ?string $review_url,
         public ?string $message,
         public ?string $seen,
+        public ?bool $being_carried_out,
         public ?ApprovalMember $answered_by,
         public ?ApprovalRequestRequester $requester,
         public ?string $window_counted_from,
         public ?ApprovalRequestWaitingMessage $waiting_message,
+        public ?array $changes,
+        public ?ApprovalRequestStatement $statement,
         public ?ApprovalRequestImpact $impact,
     ) {}
 }

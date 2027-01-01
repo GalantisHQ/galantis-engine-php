@@ -28,6 +28,7 @@ final readonly class ReceivedMessageDetail
         'authentication' => ['null', ReceivedMessageDetailAuthentication::class],
         'headers' => ['list', ReceivedMessageDetailHeaders::class],
         'attachments' => ['list', ReceivedMessageDetailAttachments::class],
+        'ad_click_id' => ['maybe', 'string'],
     ];
 
     /**
@@ -59,5 +60,6 @@ final readonly class ReceivedMessageDetail
         public ?ReceivedMessageDetailAuthentication $authentication,
         public array $headers,
         public array $attachments,
+        public ?string $ad_click_id,
     ) {}
 }

@@ -10,6 +10,7 @@ final readonly class MetricCatalogueList
 {
     public const SHAPE = [
         'data' => ['list', MetricDefinition::class],
+        'meta' => ['maybe', MetricCatalogueListMeta::class],
     ];
 
     /**
@@ -17,5 +18,6 @@ final readonly class MetricCatalogueList
      */
     public function __construct(
         public array $data,
+        public ?MetricCatalogueListMeta $meta,
     ) {}
 }
