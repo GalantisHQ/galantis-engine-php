@@ -96,6 +96,31 @@ $galantis = new Galantis(['apiKey' => $key, 'timeout' => 10, 'maxRetries' => 3])
 often a call is made again after a failure that can pass, such as a lost connection: twice unless you
 say otherwise.
 
+## Test on your own machine
+
+Mocksend stands in for the API on your own machine. Let it start your app:
+
+```sh
+npx mocksend run -- <the command that starts your app>
+```
+
+Your app gets `GALANTIS_API_KEY` and `GALANTIS_BASE_URL` from it, and nothing in your code changes.
+`GALANTIS_BASE_URL` takes an address of this machine, such as `http://localhost:4800`, and with the key of
+Mocksend also a container by its name, over plain http. Empty is the same as not set. With any other value
+every call fails and nothing is sent. An address in your code, `baseUrl`, wins over it.
+
+In a Laravel app that is `npx mocksend run -- composer run dev`, or the same with `php artisan serve`. Laravel
+keeps the two from the server it starts, and the provider of this package hands them on. If you keep Laravel
+from finding that provider, with `dont-discover` in your `composer.json`, start `php artisan serve` with
+`--no-reload`: without it your app uses the key of its `.env`.
+
+In a Symfony app it is `npx mocksend run -- symfony serve`. The mailer keeps the key that stands in
+`MAILER_DSN`. With this value it takes the one of Mocksend too:
+
+```sh
+MAILER_DSN="galantis+api://${GALANTIS_API_KEY}@default?category=transactional"
+```
+
 ## The fields of a call
 
 The parts of an address come first, by their place. The fields follow in one array:
@@ -362,6 +387,13 @@ In Symfony that is `&timeout=15&max_retries=0` behind the address.
 - The package reaches the network with `ext-curl`. A PHP without it uses its own streams, which need
   `ext-openssl` and `allow_url_fopen`.
 - With `ext-curl` a proxy is taken from `HTTPS_PROXY`. The streams of PHP take none.
+
+## For coding agents
+
+The package tells your coding agent how to send with it, and how to test that on your own machine.
+With Laravel Boost, tick `galantis/galantis` when `php artisan boost:install` asks, or put
+`"packages": ["galantis/galantis"]` in `boost.json` and run `php artisan boost:update`. Symfony Mate takes it
+along at `vendor/bin/mate discover`.
 
 ## Documentation and help
 

@@ -9,13 +9,17 @@ namespace Galantis\Internal;
  * `SHAPE`, the name of an enum, one of `string`, `int`, `float`, `bool`, `null` and `any`, or a list:
  *
  *   ['null', shape]        the shape or null
- *   ['maybe', shape]       a field that can be left out: the shape or null
+ *   ['maybe', shape]       a field the contract lets an answer leave out: the shape or null
  *   ['list', shape]        ['map', shape]
  *   ['words', word, ...]   one of these values: a field that says which of several shapes something is
  *   ['one', shape, ...]    the first of these that fits
  *
  * An enum has the words of the day this version was made. A word that is newer stays the text it is, so
  * a program goes on when the API learns one; it only never decides which of several shapes something is.
+ *
+ * So it does with a field: one the package does not know is left alone, and one that may be null is null
+ * where an answer leaves it out, as an API does that is older than the package. Without any other field
+ * that the contract promises, the answer is no answer.
  */
 final class Answers
 {
@@ -54,7 +58,7 @@ final class Answers
         $read = [];
         foreach ($class::SHAPE as $name => $shape) {
             $place = $at === '' ? $name : "{$at}.{$name}";
-            if (! array_key_exists($name, $given) && $shape[0] !== 'maybe') {
+            if (! array_key_exists($name, $given) && ! in_array(((array) $shape)[0], ['null', 'maybe'], true)) {
                 throw new Misfit($place);
             }
             $read[$name] = self::read($shape, $given[$name] ?? null, $place, $known);

@@ -8,7 +8,8 @@ use Galantis\Internal\Client;
 
 /**
  * The API of Galantis Engine for one project. `new Galantis()` reads its key from the environment
- * variable `GALANTIS_API_KEY`; `new Galantis($key)` and `new Galantis(['apiKey' => $key])` are told it.
+ * variable `GALANTIS_API_KEY`; `new Galantis($key)` and `new Galantis(['apiKey' => $key])` are told it. The
+ * variable `GALANTIS_BASE_URL` can name an address of your own machine, for a test.
  */
 final class Galantis extends Client
 {

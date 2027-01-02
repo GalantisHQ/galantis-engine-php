@@ -93,7 +93,13 @@ final readonly class Sender
             return null;
         }
         try {
-            return Answers::read($operation->answer, $answer, '');
+            $read = Answers::read($operation->answer, $answer, '');
+            // Null says that this is the last page. A page that says nothing would end the list halfway, with no error.
+            if ($operation->pages === 'cursor' && ! property_exists($answer->meta, 'next_cursor')) {
+                throw new Misfit('meta.next_cursor');
+            }
+
+            return $read;
         } catch (Misfit $misfit) {
             throw Failure::answerUnreadable("This version of the package cannot read the answer {$reply->status}: `{$misfit->getMessage()}` is missing or of another kind.", $reply);
         }

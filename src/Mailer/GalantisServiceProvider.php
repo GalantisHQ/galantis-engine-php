@@ -6,6 +6,7 @@ namespace Galantis\Mailer;
 
 use Galantis\Galantis;
 use Illuminate\Contracts\Events\Dispatcher;
+use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Mail\MailManager;
 use Illuminate\Queue\Events\JobExceptionOccurred;
 use Illuminate\Support\ServiceProvider;
@@ -15,6 +16,13 @@ final class GalantisServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // `artisan serve`, and `composer run dev` with it, hands its server the variables of this list alone. Without
+        // ours an app that Mocksend started would use the key of its `.env`, and send for real.
+        if ((string) getenv('MOCKSEND_URL') !== '' && property_exists(ServeCommand::class, 'passthroughVariables')) {
+            ServeCommand::$passthroughVariables = array_values(array_unique([
+                ...ServeCommand::$passthroughVariables, 'GALANTIS_API_KEY', 'GALANTIS_BASE_URL', 'MOCKSEND_URL',
+            ]));
+        }
         $this->callAfterResolving('mail.manager', static function (MailManager $mail): void {
             $mail->extend('galantis', static function (array $config) use ($mail): GalantisTransport {
                 // The app of this moment: a server can give each request a copy with settings of its own.

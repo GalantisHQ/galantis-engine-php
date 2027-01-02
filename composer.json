@@ -40,6 +40,11 @@
       "providers": [
         "Galantis\\Mailer\\GalantisServiceProvider"
       ]
+    },
+    "ai-mate": {
+      "skills": [
+        "resources/boost/skills"
+      ]
     }
   }
 }

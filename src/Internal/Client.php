@@ -19,6 +19,9 @@ class Client extends Resources
 
     private readonly ?string $address;
 
+    /** The environment names an address that is not allowed. */
+    private readonly bool $addressRefused;
+
     private readonly Sender $sender;
 
     /** @param  array{0?: mixed}  $given  nothing, a key, or options */
@@ -33,8 +36,23 @@ class Client extends Resources
             is_array($only) => $only['apiKey'],
             default => $only,
         });
-        $this->address = Hosts::addressOf($options['baseUrl'] ?? null);
+        $setting = isset($options['baseUrl']) ? null : self::baseUrlOfTheEnvironment();
+        $this->address = $setting === null ? Hosts::addressOf($options['baseUrl'] ?? null) : Hosts::addressOfTheEnvironment($setting, $this->key->getValue());
+        // The first call says so, as with a key: who only checks the signature of a webhook calls nobody.
+        $this->addressRefused = $setting !== null && $this->address === null;
         $this->sender = new Sender($transport ?? self::transport(), $clock, (float) ($options['timeout'] ?? 30), $options['maxRetries'] ?? 2);
+    }
+
+    /** The address of the environment, from the places its key is read from, or null where none of them has one. */
+    private static function baseUrlOfTheEnvironment(): mixed
+    {
+        foreach ([getenv('GALANTIS_BASE_URL'), $_ENV['GALANTIS_BASE_URL'] ?? null, $_SERVER['GALANTIS_BASE_URL'] ?? null] as $one) {
+            if (! in_array($one, [false, null, ''], true)) {
+                return $one;
+            }
+        }
+
+        return null;
     }
 
     /** The way to the network this PHP has. */
@@ -87,6 +105,10 @@ class Client extends Resources
         ?float $until,
     ): mixed {
         $options = Options::checked($options, ['idempotencyKey', 'timeout']);
+        // Before anything else: without this the call would go to the address of the region.
+        if ($this->addressRefused) {
+            throw Failure::baseUrlInvalid();
+        }
         $key = $this->key->getValue();
         if ($key === null || $key === '' || $key === false) {
             return ($operation->id === 'sendMessage' ? Simulated::answer($fields) : null) ?? throw Failure::keyMissing();

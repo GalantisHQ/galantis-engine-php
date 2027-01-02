@@ -95,6 +95,14 @@ final class Failure
         return new GalantisError('options_invalid', $message, $fix);
     }
 
+    public static function baseUrlInvalid(): GalantisError
+    {
+        return self::optionsInvalid(
+            '`GALANTIS_BASE_URL` of your environment has a value that is not allowed, so nothing was sent.',
+            '`GALANTIS_BASE_URL` is for an address of this machine alone: http or https, a host and perhaps a port, with no path, no user and no query. The name of a container is taken over plain http and with the key that Mocksend sets. Correct it or take it away. Any other address goes in `baseUrl`, in your code.',
+        );
+    }
+
     public static function requestInvalid(string $message): GalantisError
     {
         return new GalantisError('request_invalid', $message, 'Correct what you gave to this call. Nothing was sent.');
